@@ -3,5 +3,6 @@ database/fuel_prices.db
 database/fuel_prices_old.db
 logs/
 __pycache__/
+-
 .claude/
 .env
