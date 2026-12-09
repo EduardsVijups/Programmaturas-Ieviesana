@@ -1,6 +1,6 @@
 from datetime import datetime
 from database import data_handler
-import gui
+import pages.gui as gui
 import api_handler as api
 
 

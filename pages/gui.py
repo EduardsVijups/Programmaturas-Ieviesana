@@ -1,7 +1,7 @@
 import tkinter as tk
 from tkinter import ttk
-import history_page
-import main_page
+import pages.history_page as history_page
+import pages.main_page as main_page
 
 # GUI state
 current_page = 'prices'
