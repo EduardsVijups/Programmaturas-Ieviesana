@@ -32,6 +32,8 @@ def show_page(name):
         page.pack_forget()
     pages[name].pack(fill=tk.BOTH, expand=True)
 
+    assert type(switch_button) is ttk.Button
+
     if name == 'prices':
         switch_button.config(text="Show Price History")
     else:
