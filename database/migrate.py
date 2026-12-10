@@ -170,12 +170,50 @@ def migration_004_add_fuel_type(conn: sqlite3.Connection) -> None:
     """)
 
 
+def migration_005_rename_price_to_fuel_price(conn: sqlite3.Connection) -> None:
+    """Migration 5: Rename 'price' column to 'fuel_price'."""
+    # SQLite doesn't support RENAME COLUMN directly, so recreate table
+    conn.execute("""
+        CREATE TABLE fuel_prices_new (
+            id INTEGER PRIMARY KEY,
+            station TEXT NOT NULL,
+            fuel_price REAL NOT NULL,
+            price_date TEXT NOT NULL,
+            fuel_type TEXT NOT NULL DEFAULT 'e95',
+            UNIQUE(station, price_date, fuel_type)
+        )
+    """)
+
+    conn.execute("""
+        INSERT INTO fuel_prices_new (id, station, fuel_price, price_date, fuel_type)
+        SELECT id, station, price, price_date, fuel_type FROM fuel_prices
+    """)
+
+    conn.execute("DROP TABLE fuel_prices")
+    conn.execute("ALTER TABLE fuel_prices_new RENAME TO fuel_prices")
+
+    # Recreate indexes
+    conn.execute("""
+        CREATE INDEX IF NOT EXISTS idx_fuel_prices_date
+        ON fuel_prices(price_date)
+    """)
+    conn.execute("""
+        CREATE INDEX IF NOT EXISTS idx_fuel_prices_station
+        ON fuel_prices(station)
+    """)
+    conn.execute("""
+        CREATE INDEX IF NOT EXISTS idx_fuel_prices_fuel_type
+        ON fuel_prices(fuel_type)
+    """)
+
+
 # List of all migrations in order
 MIGRATIONS: List[Migration] = [
     (1, "Create initial fuel_prices table with indexes", migration_001_initial_schema),
     (2, "Add unique constraint on (station, price_date)", migration_002_add_unique_constraint),
     (3, "Clean duplicate entries", migration_003_clean_duplicates),
     (4, "Add fuel_type column for multi-fuel support", migration_004_add_fuel_type),
+    (5, "Rename 'price' column to 'fuel_price'", migration_005_rename_price_to_fuel_price),
 ]
 
 

@@ -26,8 +26,9 @@ class TestDailyFetch:
             CREATE TABLE IF NOT EXISTS fuel_prices (
                 id INTEGER PRIMARY KEY,
                 station TEXT,
-                price REAL,
-                price_date TEXT
+                fuel_price REAL,
+                price_date TEXT,
+                fuel_type TEXT DEFAULT 'e95'
             )
         ''')
         data_handler.conn.commit()
@@ -50,12 +51,12 @@ class TestDailyFetch:
         # Pre-populate with today's data so summary works
         today = datetime.now().strftime('%Y-%m-%d')
         data_handler.cursor.execute(
-            'INSERT INTO fuel_prices (station, price, price_date) VALUES (?, ?, ?)',
-            ('Circle K', 1.594, today)
+            'INSERT INTO fuel_prices (station, fuel_price, price_date, fuel_type) VALUES (?, ?, ?, ?)',
+            ('Circle K', 1.594, today, 'e95')
         )
         data_handler.cursor.execute(
-            'INSERT INTO fuel_prices (station, price, price_date) VALUES (?, ?, ?)',
-            ('Viada', 1.610, today)
+            'INSERT INTO fuel_prices (station, fuel_price, price_date, fuel_type) VALUES (?, ?, ?, ?)',
+            ('Viada', 1.610, today, 'e95')
         )
         data_handler.conn.commit()
 
@@ -79,12 +80,12 @@ class TestDailyFetch:
         #Test that summary is logged.
         today = datetime.now().strftime('%Y-%m-%d')
         data_handler.cursor.execute(
-            'INSERT INTO fuel_prices (station, price, price_date) VALUES (?, ?, ?)',
-            ('Circle K', 1.594, today)
+            'INSERT INTO fuel_prices (station, fuel_price, price_date, fuel_type) VALUES (?, ?, ?, ?)',
+            ('Circle K', 1.594, today, 'e95')
         )
         data_handler.cursor.execute(
-            'INSERT INTO fuel_prices (station, price, price_date) VALUES (?, ?, ?)',
-            ('Viada', 1.610, today)
+            'INSERT INTO fuel_prices (station, fuel_price, price_date, fuel_type) VALUES (?, ?, ?, ?)',
+            ('Viada', 1.610, today, 'e95')
         )
         data_handler.conn.commit()
 

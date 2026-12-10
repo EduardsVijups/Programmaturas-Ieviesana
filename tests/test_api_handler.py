@@ -26,8 +26,9 @@ class TestApiHandler:
             CREATE TABLE IF NOT EXISTS fuel_prices (
                 id INTEGER PRIMARY KEY,
                 station TEXT,
-                price REAL,
-                price_date TEXT
+                fuel_price REAL,
+                price_date TEXT,
+                fuel_type TEXT DEFAULT 'e95'
             )
         ''')
         data_handler.conn.commit()

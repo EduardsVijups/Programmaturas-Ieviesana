@@ -27,8 +27,9 @@ class TestDataHandler:
             CREATE TABLE IF NOT EXISTS fuel_prices (
                 id INTEGER PRIMARY KEY,
                 station TEXT,
-                price REAL,
-                price_date TEXT
+                fuel_price REAL,
+                price_date TEXT,
+                fuel_type TEXT DEFAULT 'e95'
             )
         ''')
         data_handler.conn.commit()
@@ -52,7 +53,7 @@ class TestDataHandler:
 
         # Verify specific entry
         data_handler.cursor.execute(
-            'SELECT station, price, price_date FROM fuel_prices WHERE station = ?',
+            'SELECT station, fuel_price, price_date FROM fuel_prices WHERE station = ?',
             ('Circle K',)
         )
         row = data_handler.cursor.fetchone()
@@ -168,8 +169,9 @@ class TestDataHandlerEdgeCases:
             CREATE TABLE IF NOT EXISTS fuel_prices (
                 id INTEGER PRIMARY KEY,
                 station TEXT,
-                price REAL,
-                price_date TEXT
+                fuel_price REAL,
+                price_date TEXT,
+                fuel_type TEXT DEFAULT 'e95'
             )
         ''')
         data_handler.conn.commit()
